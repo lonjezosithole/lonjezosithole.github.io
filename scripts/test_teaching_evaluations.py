@@ -79,7 +79,7 @@ class TeachingEvaluationTests(unittest.TestCase):
             self.assertIn(f"{{#{anchor}}}", research)
         self.assertNotIn("**Status:** Job Market Paper", research)
         self.assertNotIn("**Links:**", research)
-        self.assertEqual(research.count("**Status:** Draft Coming"), 1)
+        self.assertEqual(research.count("**Status:** Draft Coming Soon"), 1)
         self.assertNotIn("New Draft Coming", research)
         self.assertNotIn("151819-21912225.html", research)
         self.assertEqual(research.count('<details class="paper-abstract">'), 4)
@@ -98,7 +98,7 @@ class TeachingEvaluationTests(unittest.TestCase):
         research = (root / "content/research.md").read_text(encoding="utf-8")
         paper = research.split("> #### Anatomy of the First Stage with Ordered Treatments", 1)[1]
         paper = paper.split("### Work in Progress", 1)[0]
-        self.assertIn("**Status:** Draft Coming", paper)
+        self.assertIn("> **Status:** Draft Coming Soon", paper.splitlines())
         self.assertIn('<details class="paper-abstract">', paper)
         self.assertIn("<summary>Abstract</summary>", paper)
         self.assertIn("A binary instrument can move different people across different thresholds", paper)

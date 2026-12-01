@@ -36,7 +36,7 @@ pager: false
 
 > #### Anatomy of the First Stage with Ordered Treatments
 >
-> **Status:** Draft Coming
+> **Status:** Draft Coming Soon
 >
 > <details class="paper-abstract">
 > <summary>Abstract</summary>
