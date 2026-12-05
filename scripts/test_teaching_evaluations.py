@@ -64,7 +64,7 @@ class TeachingEvaluationTests(unittest.TestCase):
                     self.assertTrue(1 <= Decimal(row[series]) <= 5)
         research = (root / "content/research.md").read_text(encoding="utf-8")
         paper_links = {
-            "Multimargin Selection in Leniency Designs (Job Market Paper)":
+            "Multimargin Selection in Leniency Designs":
                 "/uploads/JMP.pdf",
             "A Locally Robust Semiparametric Approach to Examiner IV Designs":
                 "https://arxiv.org/abs/2404.19144",
@@ -78,12 +78,19 @@ class TeachingEvaluationTests(unittest.TestCase):
                        "nonparametric-testability-of-slutsky-symmetry"]:
             self.assertIn(f"{{#{anchor}}}", research)
         self.assertNotIn("**Status:** Job Market Paper", research)
+        self.assertNotIn("(Job Market Paper)", research)
+        self.assertEqual(
+            [line for line in research.splitlines() if line.startswith("### ")],
+            ["### Job Market Paper", "### Other Working Papers {#working-papers}", "### Work in Progress"],
+        )
         self.assertNotIn("**Links:**", research)
         self.assertEqual(research.count("**Status:** Draft Coming Soon"), 1)
         self.assertNotIn("New Draft Coming", research)
         self.assertNotIn("151819-21912225.html", research)
         self.assertEqual(research.count('<details class="paper-abstract">'), 4)
-        jmp = research.split("> #### [A Locally Robust", 1)[0]
+        jmp = research.split("### Job Market Paper\n", 1)[1].split("### Other Working Papers", 1)[0]
+        self.assertEqual(jmp.count("> #### "), 1)
+        self.assertIn("> #### [Multimargin Selection in Leniency Designs](/uploads/JMP.pdf)", jmp)
         self.assertNotIn("**Status:**", jmp)
         self.assertNotIn("Draft Coming", jmp)
         self.assertNotIn("First posted:", jmp)
