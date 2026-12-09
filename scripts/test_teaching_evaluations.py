@@ -67,7 +67,7 @@ class TeachingEvaluationTests(unittest.TestCase):
             "Multimargin Selection in Leniency Designs":
                 "/uploads/JMP.pdf",
             "A Locally Robust Semiparametric Approach to Examiner IV Designs":
-                "https://arxiv.org/abs/2404.19144",
+                "/uploads/Examiner_IV.pdf",
             "Nonparametric Testability of Slutsky Symmetry":
                 "https://arxiv.org/abs/2505.05603",
         }
@@ -99,6 +99,19 @@ class TeachingEvaluationTests(unittest.TestCase):
         self.assertIn("<summary>Abstract</summary>", jmp)
         self.assertIn("Leniency designs exploit quasi-random assignment of cases", jmp)
         self.assertIn("pointwise asymptotically valid bootstrap tests of both restrictions for a fixed number of regimes", jmp)
+
+    def test_examiner_paper_links_latest_pdf_and_arxiv(self):
+        root = Path(__file__).resolve().parents[1]
+        research = (root / "content/research.md").read_text(encoding="utf-8")
+        paper = research.split("> #### [A Locally Robust", 1)[1]
+        paper = paper.split("> #### [Nonparametric Testability", 1)[0]
+        self.assertIn("Approach to Examiner IV Designs](/uploads/Examiner_IV.pdf)", paper)
+        self.assertIn("[arXiv version](https://arxiv.org/abs/2404.19144)", paper)
+        self.assertIn("**Status:** Reject and Resubmit, Journal of Econometrics", paper)
+        self.assertIn("**Award:** 2024 Outstanding Third Year Paper Prize", paper)
+        self.assertIn("<summary>Abstract</summary>", paper)
+        self.assertEqual(research.count("https://arxiv.org/abs/2404.19144"), 1)
+        self.assertTrue((root / "static/uploads/Examiner_IV.pdf").read_bytes().startswith(b"%PDF-"))
 
     def test_ordered_treatment_paper_has_collapsed_abstract(self):
         root = Path(__file__).resolve().parents[1]

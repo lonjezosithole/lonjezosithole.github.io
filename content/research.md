@@ -14,11 +14,13 @@ pager: false
 
 ### Other Working Papers {#working-papers}
 
-> #### [A Locally Robust Semiparametric Approach to Examiner IV Designs](https://arxiv.org/abs/2404.19144) {#a-locally-robust-semiparametric-approach-to-examiner-iv-designs}
+> #### [A Locally Robust Semiparametric Approach to Examiner IV Designs](/uploads/Examiner_IV.pdf) {#a-locally-robust-semiparametric-approach-to-examiner-iv-designs}
 >
 > **Status:** Reject and Resubmit, Journal of Econometrics
 >
 > **Award:** 2024 Outstanding Third Year Paper Prize
+>
+> [arXiv version](https://arxiv.org/abs/2404.19144)
 >
 > <details class="paper-abstract">
 > <summary>Abstract</summary>
