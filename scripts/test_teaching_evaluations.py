@@ -110,6 +110,13 @@ class TeachingEvaluationTests(unittest.TestCase):
         self.assertIn("**Status:** Reject and Resubmit, Journal of Econometrics", paper)
         self.assertIn("**Award:** 2024 Outstanding Third Year Paper Prize", paper)
         self.assertIn("<summary>Abstract</summary>", paper)
+        self.assertIn("I propose a locally robust semiparametric estimator for examiner IV designs", paper)
+        self.assertIn("The estimator derives from a Neyman orthogonal score", paper)
+        self.assertIn("Double cross-fitting avoids correlated estimation errors", paper)
+        self.assertIn("Under <em>L</em><sup>2</sup> consistency, product-rate, and regularity conditions", paper)
+        self.assertIn("inference as the numbers of examiners and regressors grow.", paper)
+        self.assertIn("I assess the finite-sample performance of the estimator in Monte Carlo simulations and apply it to US patent examiners.</p>", paper)
+        self.assertNotIn("remains valid under misspecification", paper)
         self.assertEqual(research.count("https://arxiv.org/abs/2404.19144"), 1)
         self.assertTrue((root / "static/uploads/Examiner_IV.pdf").read_bytes().startswith(b"%PDF-"))
 
