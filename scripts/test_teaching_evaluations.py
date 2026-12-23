@@ -94,11 +94,11 @@ class TeachingEvaluationTests(unittest.TestCase):
         self.assertNotIn("**Status:**", jmp)
         self.assertNotIn("Draft Coming", jmp)
         self.assertNotIn("First posted:", jmp)
-        self.assertIn("I show that pairwise Wald estimands", jmp)
+        self.assertIn("the IV estimand decomposes as a weighted sum of average treatment effects across the latent regimes", jmp)
         self.assertTrue((root / "static/uploads/JMP.pdf").read_bytes().startswith(b"%PDF-"))
         self.assertIn("<summary>Abstract</summary>", jmp)
         self.assertIn("Leniency designs exploit quasi-random assignment of cases", jmp)
-        self.assertIn("pointwise asymptotically valid bootstrap tests of both restrictions for a fixed number of regimes", jmp)
+        self.assertIn("If any weight is negative, the IV estimand loses its weakly causal interpretation.", jmp)
 
     def test_examiner_paper_links_latest_pdf_and_arxiv(self):
         root = Path(__file__).resolve().parents[1]
