@@ -87,7 +87,7 @@ class TeachingEvaluationTests(unittest.TestCase):
         self.assertEqual(research.count("**Status:** Draft Coming Soon"), 1)
         self.assertNotIn("New Draft Coming", research)
         self.assertNotIn("151819-21912225.html", research)
-        self.assertEqual(research.count('<details class="paper-abstract">'), 4)
+        self.assertEqual(research.count('<details class="paper-abstract">'), 3)
         jmp = research.split("### Job Market Paper\n", 1)[1].split("### Other Working Papers", 1)[0]
         self.assertEqual(jmp.count("> #### "), 1)
         self.assertIn("> #### [Multimargin Selection in Leniency Designs](/uploads/JMP.pdf)", jmp)
@@ -121,30 +121,14 @@ class TeachingEvaluationTests(unittest.TestCase):
         self.assertEqual(research.count("https://arxiv.org/abs/2404.19144"), 1)
         self.assertTrue((root / "static/uploads/Examiner_IV.pdf").read_bytes().startswith(b"%PDF-"))
 
-    def test_ordered_treatment_paper_has_collapsed_abstract(self):
+    def test_ordered_treatment_paper_has_status_without_abstract(self):
         root = Path(__file__).resolve().parents[1]
         research = (root / "content/research.md").read_text(encoding="utf-8")
         paper = research.split("> #### Anatomy of the First Stage with Ordered Treatments", 1)[1]
         paper = paper.split("### Work in Progress", 1)[0]
         self.assertIn("> **Status:** Draft Coming Soon", paper.splitlines())
-        self.assertIn('<details class="paper-abstract">', paper)
-        self.assertIn("<summary>Abstract</summary>", paper)
-        self.assertIn("A binary instrument can move different people across different thresholds", paper)
-        self.assertIn("If, conditional on baseline covariates, every treatment level occurs under both instrument values", paper)
-        self.assertIn("neither the overlap between crossing populations nor the proportion whose treatment changes is identified.", paper)
-        self.assertIn("The unobserved first stages cannot vary independently, because a person moving between two treatment levels crosses every threshold in between.", paper)
-        self.assertIn("this set bounds the weights on causal responses at each treatment increment", paper)
-        self.assertIn("the Wald estimand based on the original treatment levels.", paper)
-        self.assertNotIn("IV coefficient", paper)
-        self.assertIn("For finitely many prespecified bounds on linear combinations of first stages, I construct simultaneous confidence intervals valid even at category probabilities where the bounds are nondifferentiable.", paper)
-        self.assertIn("In an application to Project STAR, the estimated upper bound on the fourth-year weight is 0.27", paper)
-        self.assertIn("using only an indicator for any small-class participation, compared with 0.53 from separate first-stage bounds.</p>", paper)
-        self.assertNotIn("I assess the finite-sample performance", paper)
-        self.assertNotIn("In Project STAR,", paper)
-        self.assertNotIn("theoretical performance", paper)
-        self.assertNotIn("by 0.27, whereas separate first-stage bounds permit 0.53", paper)
-        self.assertIn("</details>", paper)
-        self.assertNotIn(" open", paper)
+        self.assertNotIn("<details", paper)
+        self.assertNotIn("A binary instrument can move different people across different thresholds", research)
 
 
 if __name__ == "__main__":

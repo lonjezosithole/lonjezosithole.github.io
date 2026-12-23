@@ -41,11 +41,6 @@ pager: false
 > #### Anatomy of the First Stage with Ordered Treatments
 >
 > **Status:** Draft Coming Soon
->
-> <details class="paper-abstract">
-> <summary>Abstract</summary>
-> <p>A binary instrument can move different people across different thresholds of an ordered treatment. Under instrument independence and monotonicity, the treatment distributions observed under the two instrument values identify the proportion crossing each threshold, the first stage at that threshold. If, conditional on baseline covariates, every treatment level occurs under both instrument values and every first stage is positive, I show that any identified linear function of treatment changes is a linear combination of these first stages. Thus, with at least three treatment levels, neither the overlap between crossing populations nor the proportion whose treatment changes is identified. Observing only broad ordered categories limits identification: in general, only first stages at thresholds separating the categories remain identified. The unobserved first stages cannot vary independently, because a person moving between two treatment levels crosses every threshold in between. I use this restriction to derive closed-form sharp bounds on every linear combination of the unobserved first stages, thereby characterizing their joint identified set. If the instrument affects outcomes only through the ordered treatment, this set bounds the weights on causal responses at each treatment increment in the Wald estimand based on the original treatment levels. For finitely many prespecified bounds on linear combinations of first stages, I construct simultaneous confidence intervals valid even at category probabilities where the bounds are nondifferentiable. In an application to Project STAR, the estimated upper bound on the fourth-year weight is 0.27 using only an indicator for any small-class participation, compared with 0.53 from separate first-stage bounds.</p>
-> </details>
 
 ### Work in Progress
 
