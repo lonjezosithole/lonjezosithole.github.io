@@ -56,6 +56,26 @@
     background: var(--site-hover);
   }
 
+  @media (max-width: 767px) {
+    .cv-actions {
+      display: grid;
+      max-width: 24rem;
+    }
+
+    .cv-actions a {
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--site-link);
+      border-radius: 4px;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .cv-actions .cv-download:not(:hover) {
+      color: white;
+      background: #345570;
+    }
+  }
+
   @media (max-width: 480px) {
     .cv-page {
       padding-inline: 1rem;

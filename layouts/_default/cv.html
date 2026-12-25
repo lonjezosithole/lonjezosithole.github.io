@@ -10,8 +10,25 @@
       <a href="{{ $pdf }}" target="_blank" rel="noopener">Open in a new tab</a>
     </div>
   </header>
-  <iframe class="cv-preview" src="{{ $pdf }}#view=FitH&amp;navpanes=0"
-          title="Lonjezo Sithole's curriculum vitae" width="100%" height="1000">
-  </iframe>
+  <template id="cv-preview-template">
+    <iframe class="cv-preview" src="{{ $pdf }}#view=FitH&amp;navpanes=0"
+            title="Lonjezo Sithole's curriculum vitae" width="100%" height="1000">
+    </iframe>
+  </template>
+  <script>
+    // A hidden iframe still downloads the PDF. Only mount it on larger screens.
+    const desktopCV = window.matchMedia('(min-width: 768px)');
+    const previewTemplate = document.getElementById('cv-preview-template');
+    function updatePreview() {
+      const preview = document.querySelector('.cv-preview');
+      if (desktopCV.matches && !preview) {
+        previewTemplate.after(previewTemplate.content.cloneNode(true));
+      } else if (!desktopCV.matches && preview) {
+        preview.remove();
+      }
+    }
+    updatePreview();
+    desktopCV.addEventListener('change', updatePreview);
+  </script>
 </main>
 {{ end }}

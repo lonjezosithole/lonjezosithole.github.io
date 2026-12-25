@@ -104,27 +104,8 @@
     line-height: 1.4;
   }
 
-  @media (max-width: 767px) {
-    #section-resume-biography-3 {
-      padding: 4.5rem 0 !important;
-    }
-
-    #section-resume-biography-3 #profile .avatar {
-      width: 200px !important;
-      height: 200px !important;
-    }
-
-    #section-resume-biography-3 #profile .avatar-wrapper {
-      width: 200px;
-      height: 200px;
-      margin-bottom: 1.2rem;
-    }
-
-    #section-resume-biography-3 .resume-biography {
-      gap: 2rem;
-    }
-  }
 </style>
+{{ partial "mobile-style.html" . }}
 {{ if eq .RelPermalink "/research/" }}
   {{ partial "research-style.html" . }}
 {{ end }}

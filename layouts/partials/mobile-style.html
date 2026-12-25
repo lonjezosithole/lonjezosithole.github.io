@@ -1,0 +1,122 @@
+<style id="mobile-style">
+  .mobile-market-actions {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    {{ range $weight, $style := dict "400" "Regular" "600" "Semibold" }}
+    @font-face {
+      font-family: "Site Sans";
+      font-style: normal;
+      font-weight: {{ $weight }};
+      font-display: swap;
+      src: url('{{ printf "fonts/source-sans-3/SiteSans-%s.woff2" $style | relURL }}') format('woff2');
+    }
+    {{ end }}
+
+    :root {
+      --site-body-font: "Site Sans", sans-serif;
+    }
+
+    html, body, #section-resume-biography-3 .bio-text p {
+      font-family: var(--site-body-font);
+    }
+
+    #site-header label[for="nav-toggle"],
+    #site-header .theme-toggle,
+    #nav-menu .nav-link {
+      display: flex;
+      align-items: center;
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    #site-header label[for="nav-toggle"],
+    #site-header .theme-toggle {
+      justify-content: center;
+      margin: 0;
+    }
+
+    /* Keep the theme's checkbox operable by keyboard as well as by touch. */
+    #nav-toggle {
+      display: block;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+
+    #nav-toggle:focus-visible + label,
+    #site-header .theme-toggle:focus-visible {
+      outline: 2px solid var(--site-link);
+    }
+
+    {{ if .IsHome }}
+    #section-resume-biography-3 {
+      padding: 2rem 0 2.5rem !important;
+    }
+
+    #section-resume-biography-3 #profile {
+      padding: 0;
+    }
+
+    #section-resume-biography-3 .bio-text p:first-child {
+      margin-top: 0;
+    }
+
+    #section-resume-biography-3 #profile .avatar {
+      width: 180px !important;
+      height: 180px !important;
+    }
+
+    #section-resume-biography-3 #profile .avatar-wrapper {
+      width: 180px;
+      height: 180px;
+      margin: 0 0 0.9rem;
+    }
+
+    #section-resume-biography-3 .resume-biography {
+      gap: 0.5rem;
+    }
+
+    #section-resume-biography-3 .network-icon {
+      margin: 0.6rem 0 0;
+    }
+
+    #section-resume-biography-3 .resume-biography > .flex-auto > a.inline-flex {
+      display: none;
+    }
+
+    .mobile-market-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .mobile-market-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0.5rem clamp(0.6rem, 3vw, 1.1rem);
+      border-radius: 4px;
+      border: 1px solid #e5e9ef;
+      color: #f3f5f7;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .mobile-market-actions a:first-child {
+      background: #f3f5f7;
+      color: #26323d;
+    }
+
+    .mobile-market-actions a:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 3px;
+    }
+    {{ end }}
+  }
+</style>

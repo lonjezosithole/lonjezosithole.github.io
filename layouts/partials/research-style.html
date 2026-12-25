@@ -127,4 +127,16 @@
     margin: 0;
     line-height: 1.75;
   }
+
+  @media (max-width: 767px) {
+    /* A wrapped inline anchor misses taps between the title's lines. */
+    .prose blockquote h4 a,
+    .dark .prose blockquote h4 a {
+      display: block;
+    }
+
+    .prose blockquote details.paper-abstract summary {
+      min-height: 44px;
+    }
+  }
 </style>

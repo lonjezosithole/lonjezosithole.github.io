@@ -48,8 +48,12 @@
         {{ $avatar = $avatar.Crop (printf "%s %s" . ($person.avatar_crop | default "Center")) }}
       {{ end }}
       {{ $avatar_image := $avatar.Fill (printf "460x460 %s" ($person.avatar_crop | default "Center")) }}
-      <img class="avatar rounded-full bg-white dark:bg-gray-800 p-1" src="{{ $avatar_image.RelPermalink }}" alt="{{$person_page.Title}}"
-           width="{{ $avatar_image.Width }}" height="{{ $avatar_image.Height }}">
+      {{ $mobileAvatar := $avatar_image.Resize "400x webp q85" }}
+      <picture>
+        <source media="(max-width: 767px)" type="image/webp" srcset="{{ $mobileAvatar.RelPermalink }}">
+        <img class="avatar rounded-full bg-white dark:bg-gray-800 p-1" src="{{ $avatar_image.RelPermalink }}" alt="{{$person_page.Title}}"
+             width="{{ $avatar_image.Width }}" height="{{ $avatar_image.Height }}">
+      </picture>
       {{with $person.status.icon}}<span class="avatar-emoji">{{.|emojify}}</span>{{end}}
     </div>
     {{ end }}
@@ -75,6 +79,13 @@
         <div>{{ .name }}</div>
         {{ if .url }}</a>{{ end }}
       </div>
+      {{ end }}
+    </div>
+
+    <div class="mobile-market-actions">
+      <a href="{{ "uploads/JMP.pdf" | relURL }}" target="_blank" rel="noopener">Job Market Paper</a>
+      {{ with $block.content.button }}
+        <a href="{{ .url | relURL }}" download>{{ .text }}</a>
       {{ end }}
     </div>
 
